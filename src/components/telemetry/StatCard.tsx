@@ -89,7 +89,13 @@ export function KpiCard({
   limitPercent?: number;
 }) {
   return (
-    <StatCard title={title} icon={icon} state={state} limits={limits} limitPercent={limitPercent}>
+    <StatCard
+      title={title}
+      icon={icon}
+      state={state}
+      limits={limits ?? false}
+      limitPercent={limitPercent ?? 0}
+    >
       <p className="font-display text-3xl font-semibold tabular-nums leading-none text-foreground">
         {value}
         {unit && <span className="ml-1 text-base font-medium text-muted-foreground">{unit}</span>}
