@@ -132,6 +132,43 @@
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
+@theme {
+  --color-water: var(--water);
+  --color-water-deep: var(--water-deep);
+  --color-water-foam: var(--water-foam);
+  --color-signal: var(--signal);
+  --color-warn: var(--warn);
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --animate-wave-a: wave-a 7s linear infinite;
+  --animate-wave-b: wave-b 11s linear infinite;
+  --animate-bob: bob 5s ease-in-out infinite;
+  --animate-rise: rise 6s ease-in infinite;
+  --animate-pulse-soft: pulse-soft 2.6s ease-in-out infinite;
+}
+
+@keyframes wave-a {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes wave-b {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes rise {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  15% { opacity: 0.7; }
+  100% { transform: translateY(-260px) scale(1.1); opacity: 0; }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -140,5 +177,22 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    background-image:
+      radial-gradient(60rem 40rem at 85% -10%, color-mix(in oklab, var(--water) 16%, transparent), transparent),
+      radial-gradient(50rem 40rem at -10% 110%, color-mix(in oklab, var(--signal) 10%, transparent), transparent);
+    background-attachment: fixed;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
 }
+
+@utility panel {
+  background: var(--gradient-panel);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-panel);
+}
+
