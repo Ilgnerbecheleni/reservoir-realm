@@ -80,9 +80,10 @@ function BombaCard({ nome }: { nome: string }) {
 function Painel() {
   const [inferior, setInferior] = useState(100);
   const [superior, setSuperior] = useState(81);
-  const [agora, setAgora] = useState(() => new Date());
+  const [agora, setAgora] = useState<Date | null>(null);
 
   useEffect(() => {
+    setAgora(new Date());
     const id = setInterval(() => {
       setAgora(new Date());
       setInferior((n) => Math.max(20, Math.min(100, n + (Math.random() - 0.55) * 2)));
@@ -126,10 +127,10 @@ function Painel() {
         <Tile title="Comunicação" dot="signal">
           <span className="size-14 rounded-full bg-signal shadow-[0_0_20px_-4px_var(--signal)]" />
           <p className="mt-4 font-display text-xl font-semibold tabular-nums">
-            {agora.toLocaleDateString("pt-BR")}
+            {agora ? agora.toLocaleDateString("pt-BR") : "--/--/----"}
           </p>
           <p className="font-display text-xl font-semibold tabular-nums">
-            {agora.toLocaleTimeString("pt-BR")}
+            {agora ? agora.toLocaleTimeString("pt-BR") : "--:--:--"}
           </p>
         </Tile>
       </section>
