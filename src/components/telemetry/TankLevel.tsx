@@ -22,16 +22,16 @@ export function TankLevel({ level, meters, capacity }: TankLevelProps) {
       </ul>
 
       {/* cilindro */}
-      <div className="relative w-24 shrink-0 py-1 sm:w-28">
+      <div className="relative w-20 shrink-0 py-2 sm:w-24">
         <div className="relative h-full">
           {/* corpo */}
-          <div className="relative h-full overflow-hidden rounded-[999px/56px] border border-border bg-tank-shell shadow-[inset_-10px_0_18px_-14px_oklch(0.3_0.03_250_/_0.5)]">
+          <div className="relative h-full overflow-hidden rounded-[48px/34px] border border-border bg-[linear-gradient(90deg,color-mix(in_oklab,var(--tank-shell)_70%,white),var(--tank-shell)_45%,var(--tank-shell-dark))] shadow-[inset_-8px_0_16px_-14px_oklch(0.3_0.03_250_/_0.45)]">
             {/* água */}
             <div
               className="absolute inset-x-0 bottom-0 transition-[height] duration-1000 ease-out"
               style={{ height: `${clamped}%`, background: "var(--gradient-water)" }}
             >
-              {/* superfície elíptica + onda */}
+              {/* superfície ondulada */}
               <div className="absolute -top-2 left-0 h-4 w-full overflow-hidden">
                 <svg
                   viewBox="0 0 1200 60"
@@ -45,27 +45,27 @@ export function TankLevel({ level, meters, capacity }: TankLevelProps) {
                   />
                 </svg>
               </div>
-              <span className="absolute inset-x-0 top-0 h-2 rounded-[999px/8px] bg-white/25" />
+              <span className="absolute inset-x-0 top-0 h-2 rounded-[48px/8px] bg-white/25" />
+              {/* sombreado cilíndrico da água */}
+              <span className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.35),rgba(255,255,255,0)_38%,rgba(0,0,0,0.12))]" />
             </div>
 
             {/* marcações internas */}
-            <div className="pointer-events-none absolute inset-0 flex flex-col justify-between py-[6px]">
+            <div className="pointer-events-none absolute inset-0 flex flex-col justify-between py-3">
               {marks.map((m) => (
                 <span
                   key={m}
-                  className="mx-auto block h-px w-1/2 bg-foreground/10 first:opacity-0 last:opacity-0"
+                  className="mx-auto block h-px w-2/3 bg-foreground/10 first:opacity-0 last:opacity-0"
                 />
               ))}
             </div>
-
-            {/* brilho */}
-            <div className="pointer-events-none absolute inset-y-4 left-3 w-2 rounded-full bg-white/40 blur-[2px]" />
           </div>
 
-          {/* topo elíptico */}
-          <div className="pointer-events-none absolute -top-0.5 inset-x-0 h-4 rounded-[999px/16px] border border-border bg-card" />
+          {/* tampa elíptica */}
+          <div className="pointer-events-none absolute -top-1 inset-x-2 h-3 rounded-[48px/12px] border border-border bg-card" />
         </div>
       </div>
+
 
       {/* números */}
       <div className="flex min-w-0 flex-1 flex-col justify-between py-0.5">
