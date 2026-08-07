@@ -72,7 +72,10 @@ export function TankLevel({ level, meters, capacity }: TankLevelProps) {
           </div>
 
           {/* tampa elíptica */}
-          <div className="pointer-events-none absolute -top-1 inset-x-2 h-3 rounded-[48px/12px] border border-border bg-card" />
+          <div
+            className="pointer-events-none absolute -top-1 inset-x-2 h-3 border border-border bg-card"
+            style={{ borderRadius: "48px / 12px" }}
+          />
         </div>
       </div>
 
