@@ -117,10 +117,13 @@ function ChartCard({
   icon: React.ReactNode;
   children: React.ReactNode;
 }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
   return (
     <StatCard title={title} icon={icon}>
       <p className="font-display text-2xl font-semibold tabular-nums leading-none">{value}</p>
-      <div className="mt-4 h-52 w-full">{children}</div>
+      <div className="mt-4 h-52 w-full">{mounted ? children : null}</div>
     </StatCard>
   );
 }
