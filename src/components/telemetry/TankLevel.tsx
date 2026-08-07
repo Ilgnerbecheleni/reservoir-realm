@@ -25,7 +25,14 @@ export function TankLevel({ level, meters, capacity }: TankLevelProps) {
       <div className="relative w-20 shrink-0 py-2 sm:w-24">
         <div className="relative h-full">
           {/* corpo */}
-          <div className="relative h-full overflow-hidden rounded-[48px/34px] border border-border bg-[linear-gradient(90deg,color-mix(in_oklab,var(--tank-shell)_70%,white),var(--tank-shell)_45%,var(--tank-shell-dark))] shadow-[inset_-8px_0_16px_-14px_oklch(0.3_0.03_250_/_0.45)]">
+          <div
+            className="relative h-full overflow-hidden border border-border bg-tank-shell shadow-[inset_-8px_0_16px_-14px_oklch(0.3_0.03_250_/_0.45)]"
+            style={{
+              borderRadius: "48px / 34px",
+              backgroundImage:
+                "linear-gradient(90deg, color-mix(in oklab, var(--tank-shell) 60%, white), var(--tank-shell) 45%, var(--tank-shell-dark))",
+            }}
+          >
             {/* água */}
             <div
               className="absolute inset-x-0 bottom-0 transition-[height] duration-1000 ease-out"
@@ -45,7 +52,10 @@ export function TankLevel({ level, meters, capacity }: TankLevelProps) {
                   />
                 </svg>
               </div>
-              <span className="absolute inset-x-0 top-0 h-2 rounded-[48px/8px] bg-white/25" />
+              <span
+                className="absolute inset-x-0 top-0 h-2 bg-white/25"
+                style={{ borderRadius: "48px / 8px" }}
+              />
               {/* sombreado cilíndrico da água */}
               <span className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.35),rgba(255,255,255,0)_38%,rgba(0,0,0,0.12))]" />
             </div>
