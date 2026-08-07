@@ -152,11 +152,14 @@
   --color-water: var(--water);
   --color-water-deep: var(--water-deep);
   --color-water-foam: var(--water-foam);
+  --color-tank-shell: var(--tank-shell);
+  --color-tank-shell-dark: var(--tank-shell-dark);
   --color-signal: var(--signal);
   --color-warn: var(--warn);
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --animate-wave-a: wave-a 7s linear infinite;
+
   --animate-wave-b: wave-b 11s linear infinite;
   --animate-bob: bob 5s ease-in-out infinite;
   --animate-rise: rise 6s ease-in infinite;
