@@ -1,115 +1,75 @@
 interface ReservoirTankProps {
   /** 0 - 100 */
   level: number;
+  /** texto secundário abaixo do percentual, ex: "1.68m" */
+  reading?: string;
+  status?: string;
 }
 
-function Wave({ className, style }: { className: string; style?: React.CSSProperties }) {
-  return (
-    <div className={className} style={style}>
-      <svg
-        viewBox="0 0 1200 60"
-        preserveAspectRatio="none"
-        className="h-full w-[200%]"
-        aria-hidden="true"
-      >
-        <path
-          d="M0,30 C150,60 250,0 400,30 C550,60 650,0 800,30 C950,60 1050,0 1200,30 L1200,60 L0,60 Z"
-          fill="currentColor"
-        />
-        <path
-          d="M1200,30 C1350,60 1450,0 1600,30 C1750,60 1850,0 2000,30 C2150,60 2250,0 2400,30 L2400,60 L1200,60 Z"
-          fill="currentColor"
-          transform="translate(-1200 0)"
-        />
-      </svg>
-    </div>
-  );
-}
-
-export function ReservoirTank({ level }: ReservoirTankProps) {
+export function ReservoirTank({ level, reading, status = "Normal" }: ReservoirTankProps) {
   const clamped = Math.max(0, Math.min(100, level));
 
   return (
-    <div className="relative mx-auto w-full max-w-[280px] select-none">
-      {/* corpo do tanque */}
-      <div
-        className="relative h-[340px] overflow-hidden rounded-[999px/64px] border border-border/80"
-        style={{
-          background:
-            "linear-gradient(90deg, color-mix(in oklab, var(--card) 60%, black 40%) 0%, color-mix(in oklab, var(--card) 100%, white 6%) 28%, color-mix(in oklab, var(--card) 92%, white 12%) 46%, color-mix(in oklab, var(--card) 70%, black 30%) 82%, color-mix(in oklab, var(--card) 55%, black 45%) 100%)",
-          boxShadow: "var(--shadow-panel), inset 0 2px 12px rgb(255 255 255 / 0.07)",
-        }}
-      >
-        {/* água */}
-        <div
-          className="absolute inset-x-0 bottom-0 transition-[height] duration-1000 ease-out"
-          style={{ height: `${clamped}%` }}
-        >
-          {/* superfície ondulada */}
-          <div className="absolute -top-4 left-0 h-8 w-full overflow-hidden">
-            <Wave className="absolute inset-0 h-8 animate-wave-a text-water/70" />
-            <Wave className="absolute inset-0 h-8 animate-wave-b text-water" style={{ top: 4 }} />
-          </div>
+    <div className="flex flex-col items-center">
+      <div className="relative w-[168px] select-none">
+        {/* tampa */}
+        <div className="mx-auto h-3 w-16 rounded-t-md bg-tank-shell" />
+        <div className="mx-auto -mt-1 h-2 w-24 rounded-full bg-tank-shell-dark" />
 
+        {/* corpo */}
+        <div className="relative mt-1 h-[190px] overflow-hidden rounded-b-[28px] rounded-t-[18px] bg-tank-shell shadow-[inset_-14px_0_24px_-12px_rgba(0,0,0,0.25)]">
+          {/* água */}
           <div
-            className="h-full w-full"
+            className="absolute inset-x-0 bottom-0 transition-[height] duration-1000 ease-out"
             style={{
+              height: `${clamped}%`,
               background: "var(--gradient-water)",
-              boxShadow: "inset 0 -28px 40px -20px oklch(0.2 0.08 250 / 0.9)",
             }}
-          />
-
-          {/* elipse da superfície (perspectiva 3d) */}
-          <div className="pointer-events-none absolute -top-[10px] left-1/2 h-5 w-[86%] -translate-x-1/2 rounded-[50%] bg-water-foam/25 blur-[1px]" />
-
-          {/* bolhas */}
-          {[12, 34, 56, 74, 88].map((left, i) => (
-            <span
-              key={left}
-              className="absolute bottom-2 block rounded-full bg-water-foam/50 animate-rise"
-              style={{
-                left: `${left}%`,
-                width: 5 + (i % 3) * 3,
-                height: 5 + (i % 3) * 3,
-                animationDelay: `${i * 1.1}s`,
-                animationDuration: `${5 + i}s`,
-              }}
-            />
-          ))}
-        </div>
-
-        {/* reflexo do vidro */}
-        <div className="pointer-events-none absolute inset-y-4 left-[16%] w-6 rounded-full bg-white/12 blur-[3px]" />
-        <div className="pointer-events-none absolute inset-y-8 right-[14%] w-2 rounded-full bg-white/8 blur-[2px]" />
-
-        {/* marcações */}
-        <div className="pointer-events-none absolute inset-y-0 right-3 flex flex-col justify-between py-6">
-          {[100, 75, 50, 25, 0].map((m) => (
-            <div key={m} className="flex items-center justify-end gap-1.5">
-              <span className="font-mono text-[10px] text-muted-foreground">{m}</span>
-              <span className="block h-px w-4 bg-border" />
+          >
+            {/* superfície ondulada */}
+            <div className="absolute -top-2 left-0 h-4 w-full overflow-hidden">
+              <svg
+                viewBox="0 0 1200 60"
+                preserveAspectRatio="none"
+                className="h-4 w-[200%] animate-wave-a text-water"
+                aria-hidden="true"
+              >
+                <path
+                  d="M0,30 C150,60 250,0 400,30 C550,60 650,0 800,30 C950,60 1050,0 1200,30 L1200,60 L0,60 Z"
+                  fill="currentColor"
+                />
+              </svg>
             </div>
-          ))}
+          </div>
+
+          {/* aros do tanque */}
+          <div className="pointer-events-none absolute inset-0 flex flex-col justify-around py-4">
+            {[0, 1, 2, 3].map((i) => (
+              <span key={i} className="block h-px w-full bg-black/10" />
+            ))}
+          </div>
+
+          {/* brilho lateral */}
+          <div className="pointer-events-none absolute inset-y-3 left-4 w-3 rounded-full bg-white/35 blur-[2px]" />
+
+          {/* leitura */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-8 text-center">
+            <div className="font-display text-4xl font-bold tabular-nums text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.25)]">
+              {Math.round(clamped)}%
+            </div>
+            {reading && (
+              <p className="text-lg font-semibold text-white/90 tabular-nums">{reading}</p>
+            )}
+          </div>
         </div>
 
-        {/* leitura central */}
-        <div className="pointer-events-none absolute inset-x-0 top-10 text-center animate-bob">
-          <div className="font-display text-5xl font-bold tabular-nums text-foreground drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
-            {clamped.toFixed(1)}
-            <span className="text-2xl text-muted-foreground">%</span>
-          </div>
-          <p className="mt-1 text-xs uppercase tracking-[0.25em] text-muted-foreground">nível atual</p>
-        </div>
+        {/* base */}
+        <div className="mx-auto h-2 w-[88%] rounded-b-lg bg-tank-shell-dark" />
       </div>
 
-      {/* topo elíptico */}
-      <div className="pointer-events-none absolute -top-3 left-1/2 h-7 w-[92%] -translate-x-1/2 rounded-[50%] border border-border bg-secondary/80" />
-      {/* base */}
-      <div className="mx-auto -mt-3 h-6 w-[96%] rounded-[50%] bg-secondary/70 blur-[1px]" />
-      <div
-        className="mx-auto mt-2 h-6 w-[70%] rounded-[50%] opacity-60 blur-xl"
-        style={{ background: "var(--shadow-glow)" }}
-      />
+      <span className="mt-4 rounded bg-signal/15 px-2 py-0.5 text-xs font-medium text-signal">
+        {status}
+      </span>
     </div>
   );
 }
