@@ -54,7 +54,7 @@ function Metric({
   const toneClass =
     tone === "signal" ? "text-signal" : tone === "warn" ? "text-warn" : "text-primary";
   return (
-    <Card className="panel gap-2 rounded-2xl p-5">
+    <Card className="panel flex flex-col gap-2 rounded-2xl p-5">
       <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground">
         <Icon className={`size-4 ${toneClass}`} />
         {label}
@@ -116,7 +116,7 @@ function Painel() {
       </header>
 
       <section className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,380px)_1fr]">
-        <Card className="panel items-center rounded-3xl p-8">
+        <Card className="panel flex flex-col items-center rounded-3xl p-8">
           <ReservoirTank level={nivel} />
           <div className="mt-8 grid w-full grid-cols-2 gap-4 text-center">
             <div>
@@ -156,7 +156,7 @@ function Painel() {
             />
           </div>
 
-          <Card className="panel gap-5 rounded-3xl p-6">
+          <Card className="panel flex flex-col gap-6 rounded-3xl p-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <Power className={`size-5 ${bomba ? "text-signal" : "text-muted-foreground"}`} />
