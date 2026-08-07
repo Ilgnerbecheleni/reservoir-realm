@@ -62,39 +62,40 @@
 }
 
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.97 0.012 240);
-  --foreground: oklch(0.28 0.03 250);
+  --radius: 0.5rem;
+  --background: oklch(0.968 0.002 250);
+  --foreground: oklch(0.26 0.02 255);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.28 0.03 250);
+  --card-foreground: oklch(0.26 0.02 255);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.28 0.03 250);
-  --primary: oklch(0.62 0.19 258);
+  --popover-foreground: oklch(0.26 0.02 255);
+  --primary: oklch(0.58 0.17 255);
   --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.95 0.015 250);
-  --secondary-foreground: oklch(0.35 0.03 250);
-  --muted: oklch(0.96 0.01 250);
-  --muted-foreground: oklch(0.58 0.02 250);
-  --accent: oklch(0.94 0.03 250);
-  --accent-foreground: oklch(0.32 0.03 250);
-  --destructive: oklch(0.58 0.23 27);
+  --secondary: oklch(0.955 0.005 250);
+  --secondary-foreground: oklch(0.35 0.02 255);
+  --muted: oklch(0.965 0.004 250);
+  --muted-foreground: oklch(0.56 0.015 255);
+  --accent: oklch(0.955 0.008 250);
+  --accent-foreground: oklch(0.3 0.02 255);
+  --destructive: oklch(0.58 0.21 27);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.92 0.012 250);
-  --input: oklch(0.92 0.012 250);
-  --ring: oklch(0.62 0.19 258);
+  --border: oklch(0.925 0.005 250);
+  --input: oklch(0.925 0.005 250);
+  --ring: oklch(0.58 0.17 255);
 
-  --water: oklch(0.62 0.19 258);
-  --water-deep: oklch(0.55 0.2 262);
+  --water: oklch(0.58 0.17 255);
+  --water-deep: oklch(0.52 0.18 258);
   --water-foam: oklch(0.9 0.06 250);
-  --tank-shell: oklch(0.93 0.015 245);
-  --tank-shell-dark: oklch(0.86 0.02 245);
-  --signal: oklch(0.62 0.19 150);
-  --warn: oklch(0.78 0.16 75);
+  --tank-shell: oklch(0.95 0.008 245);
+  --tank-shell-dark: oklch(0.88 0.012 245);
+  --signal: oklch(0.62 0.16 152);
+  --warn: oklch(0.78 0.15 82);
 
   --gradient-panel: linear-gradient(160deg, var(--card), var(--card));
-  --gradient-water: linear-gradient(180deg, color-mix(in oklab, var(--water) 92%, white 8%), var(--water-deep));
-  --shadow-panel: 0 8px 24px -18px oklch(0.4 0.05 250 / 0.6);
+  --gradient-water: linear-gradient(180deg, color-mix(in oklab, var(--water) 88%, white 12%), var(--water-deep));
+  --shadow-panel: 0 1px 2px 0 oklch(0.4 0.03 250 / 0.06);
   --shadow-glow: 0 0 40px -6px color-mix(in oklab, var(--water) 60%, transparent);
+
 
   --chart-1: oklch(0.62 0.19 258);
   --chart-2: oklch(0.62 0.19 150);
